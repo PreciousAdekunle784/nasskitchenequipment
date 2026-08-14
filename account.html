@@ -34,6 +34,9 @@
         <a class="icon-btn" href="shop.html" aria-label="Search equipment">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
         </a>
+        <a class="icon-btn" data-account href="account.html" aria-label="Account / sign in">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-3.6 3.6-6 8-6s8 2.4 8 6"/></svg>
+        </a>
         <a class="icon-btn" href="account.html" aria-label="Wishlist">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/></svg>
           <span class="icon-btn__count" data-wish-count>0</span>
@@ -111,7 +114,8 @@
       __common();
       const root = document.getElementById("acct-root");
       if (!(window.NASS_DB && NASS_DB.enabled)){
-        root.innerHTML = '<div class="notice notice--warn"><b>Backend not connected yet.</b> Add your Supabase keys in <code>supabase.js</code> to enable accounts.</div>';
+        root.innerHTML = '<div class="notice notice--warn" style="margin-bottom:22px"><b>Backend not connected yet.</b> Add your Supabase keys in <code>supabase.js</code> to enable live accounts.</div>' +
+          '<div class="soon-panel"><span class="soon-panel__badge">Account</span><h2>Sign in to NASS</h2><p>These are your sign-in and registration pages. They go live the moment Supabase is connected.</p><div class="hero__cta"><a class="btn btn--ember" href="login.html">Log in</a><a class="btn btn--ghost" href="register.html">Create account</a></div></div>';
         return;
       }
       const user = await NASS_DB.getUser();

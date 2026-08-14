@@ -34,6 +34,9 @@
         <a class="icon-btn" href="shop.html" aria-label="Search equipment">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
         </a>
+        <a class="icon-btn" data-account href="account.html" aria-label="Account / sign in">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-3.6 3.6-6 8-6s8 2.4 8 6"/></svg>
+        </a>
         <a class="icon-btn" href="account.html" aria-label="Wishlist">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/></svg>
           <span class="icon-btn__count" data-wish-count>0</span>
@@ -120,6 +123,7 @@
       if (!admin){ root.innerHTML = `<div class="notice notice--warn"><b>This account isn't an admin.</b> In Supabase run: <code>update public.profiles set is_admin = true where id = '${user.id}';</code> then reload.</div>`; return; }
 
       const [quotes, orders] = await Promise.all([NASS_DB.adminQuotes(), NASS_DB.adminOrders()]);
+      const hero = (await NASS_DB.getSetting("hero")) || {};
       const qStatus = ["new","contacted","quoted","closed"];
       const oStatus = ["pending","confirmed","paid","fulfilled","cancelled"];
 
@@ -147,10 +151,66 @@
           <div class="stat"><span class="stat__n">${orders.length}</span><span class="stat__l">Orders</span></div>
           <div class="stat"><span class="stat__n">${orders.filter(o=>o.status==="pending").length}</span><span class="stat__l">Pending orders</span></div>
         </div>
-        <h3 class="h-md" style="margin-top:8px">Quote requests</h3>
+
+        <h3 class="h-md">Homepage hero</h3>
+        <div class="hero-editor">
+          <div class="hero-editor__preview">
+            <img id="he-preview" alt="" ${hero.image_url ? `src="${hero.image_url}"` : 'hidden'} />
+            <span id="he-empty" class="hero-editor__empty" ${hero.image_url ? 'hidden' : ''}>No hero image set — the line illustration shows by default.</span>
+          </div>
+          <div class="hero-editor__form">
+            <div class="field"><label>Hero image</label>
+              <input type="file" id="he-file" accept="image/*" />
+              <p class="muted" style="margin:6px 0 0">Upload a photo, or paste an image URL below. Recommended: wide landscape, 1600×1000 or larger.</p>
+            </div>
+            <div class="field"><label>…or image URL</label><input type="url" id="he-url" placeholder="https://…" value="${hero.image_url || ''}" /></div>
+            <div class="field"><label>Headline</label><input type="text" id="he-head" value="${(hero.headline||'').replace(/"/g,'&quot;')}" /></div>
+            <div class="field"><label>Subheadline</label><textarea id="he-sub" rows="2">${hero.subheadline||''}</textarea></div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <button class="btn btn--ember btn--sm" id="he-save">Save hero</button>
+              <button class="btn btn--ghost btn--sm" id="he-clear">Remove image</button>
+            </div>
+            <p class="form-msg" id="he-msg"></p>
+          </div>
+        </div>
+
+        <h3 class="h-md" style="margin-top:28px">Quote requests</h3>
         <div class="table-wrap"><table class="admin-table"><thead><tr><th>Date</th><th>Customer</th><th>Item</th><th>Message</th><th>Status</th></tr></thead><tbody>${qRows}</tbody></table></div>
         <h3 class="h-md" style="margin-top:28px">Orders</h3>
         <div class="table-wrap"><table class="admin-table"><thead><tr><th>Date</th><th>Ref / Customer</th><th>Items</th><th>Subtotal</th><th>Status</th></tr></thead><tbody>${oRows}</tbody></table></div>`;
+
+      // ---- Hero editor handlers ----
+      let uploadedUrl = hero.image_url || "";
+      const hePrev = document.getElementById("he-preview");
+      const heEmpty = document.getElementById("he-empty");
+      const heMsg = document.getElementById("he-msg");
+      function showPreview(url){
+        if (url){ hePrev.src = url; hePrev.hidden = false; heEmpty.hidden = true; }
+        else { hePrev.hidden = true; hePrev.removeAttribute("src"); heEmpty.hidden = false; }
+      }
+      document.getElementById("he-file").addEventListener("change", async (e) => {
+        const file = e.target.files[0]; if (!file) return;
+        heMsg.className = "form-msg"; heMsg.textContent = "Uploading…";
+        try {
+          uploadedUrl = await NASS_DB.uploadSiteImage(file);
+          document.getElementById("he-url").value = uploadedUrl;
+          showPreview(uploadedUrl);
+          heMsg.className = "form-msg is-ok"; heMsg.textContent = "Uploaded. Remember to Save.";
+        } catch (err){ heMsg.className = "form-msg is-error"; heMsg.textContent = err.message || "Upload failed."; }
+      });
+      document.getElementById("he-url").addEventListener("input", (e) => { uploadedUrl = e.target.value.trim(); showPreview(uploadedUrl); });
+      document.getElementById("he-clear").addEventListener("click", () => { uploadedUrl = ""; document.getElementById("he-url").value = ""; showPreview(""); });
+      document.getElementById("he-save").addEventListener("click", async () => {
+        heMsg.className = "form-msg"; heMsg.textContent = "Saving…";
+        try {
+          await NASS_DB.setSetting("hero", {
+            image_url: uploadedUrl || null,
+            headline: document.getElementById("he-head").value.trim(),
+            subheadline: document.getElementById("he-sub").value.trim(),
+          });
+          heMsg.className = "form-msg is-ok"; heMsg.textContent = "Saved. The homepage will show this now.";
+        } catch (err){ heMsg.className = "form-msg is-error"; heMsg.textContent = err.message || "Could not save."; }
+      });
 
       root.addEventListener("change", async (e) => {
         if (e.target.matches("[data-q]")){ await NASS_DB.setQuoteStatus(e.target.dataset.q, e.target.value); toast("Quote updated"); }

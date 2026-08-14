@@ -37,6 +37,9 @@
         <a class="icon-btn" href="shop.html" aria-label="Search equipment">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
         </a>
+        <a class="icon-btn" data-account href="account.html" aria-label="Account / sign in">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-3.6 3.6-6 8-6s8 2.4 8 6"/></svg>
+        </a>
         <a class="icon-btn" href="account.html" aria-label="Wishlist">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/></svg>
           <span class="icon-btn__count" data-wish-count>0</span>
@@ -72,7 +75,8 @@
         </div>
       </div>
 
-      <div class="hero__visual" aria-hidden="true">
+      <div class="hero__visual" id="hero-visual" aria-hidden="true">
+        <img class="hero__img" id="hero-img" alt="" hidden />
         <span class="plate-caption">Rating plate</span>
         <div class="hero__machine">
           <!-- Stylised commercial deck oven (signature line illustration) -->
@@ -300,7 +304,7 @@
   <script src="supabase.js"></script>
   <script src="app.js"></script>
   <script>
-    function pageInit(){
+    async function pageInit(){
       // Category cards
       const cg = document.getElementById("cat-grid");
       if (cg){
@@ -320,6 +324,27 @@
       document.getElementById("year").textContent = new Date().getFullYear();
       document.querySelectorAll("[data-ig]").forEach(a => a.href = `https://instagram.com/${BUSINESS.instagram}`);
       observeReveal();
+
+      // Apply admin-editable hero (image + text) when the backend is connected
+      if (window.NASS_DB && NASS_DB.enabled){
+        try {
+          const hero = await NASS_DB.getSetting("hero");
+          if (hero){
+            if (hero.headline){
+              const h = document.querySelector(".hero__headline");
+              if (h){ const parts = hero.headline.split(/\.\s+/); h.innerHTML = parts.length > 1
+                ? `${parts[0]}.<span>${parts.slice(1).join(". ")}</span>` : hero.headline; }
+            }
+            if (hero.subheadline){ const s = document.querySelector(".hero__sub"); if (s) s.textContent = hero.subheadline; }
+            if (hero.image_url){
+              const img = document.getElementById("hero-img");
+              const vis = document.getElementById("hero-visual");
+              img.src = hero.image_url; img.hidden = false;
+              if (vis) vis.classList.add("hero__visual--photo");
+            }
+          }
+        } catch(_){}
+      }
     }
   </script>
 </body>

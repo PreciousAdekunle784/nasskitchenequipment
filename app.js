@@ -368,6 +368,25 @@ function waProduct(name){
 }
 
 /* -------------------------------------------------------------------------
+   Auth-aware header (account link target + admin link)
+   ------------------------------------------------------------------------- */
+function updateAccountUI(loggedIn, isAdmin){
+  document.querySelectorAll("[data-account]").forEach(a => {
+    a.href = loggedIn ? "account.html" : "login.html";
+    a.setAttribute("aria-label", loggedIn ? "My account" : "Sign in");
+  });
+  if (isAdmin){
+    document.querySelectorAll(".main-nav").forEach(nav => {
+      if (nav.querySelector("[data-admin-link]")) return;
+      const a = document.createElement("a");
+      a.href = "admin.html"; a.textContent = "Admin"; a.dataset.adminLink = "1";
+      a.style.color = "var(--ember)";
+      nav.appendChild(a);
+    });
+  }
+}
+
+/* -------------------------------------------------------------------------
    Header interactions (mobile nav, cart open)
    ------------------------------------------------------------------------- */
 function initHeader(){
@@ -406,8 +425,15 @@ document.addEventListener("DOMContentLoaded", async () => {
     try { await NASS_DB.hydrateCatalog(); }
     catch (e) { console.warn("Catalog load failed — using built-in catalog.", e); }
     try {
-      const wl = await NASS_DB.pullWishlist();      // merge saved wishlist for signed-in users
-      if (Array.isArray(wl)) { wishlist = Array.from(new Set([...wishlist, ...wl])); saveWish(); }
+      const user = await NASS_DB.getUser();
+      if (user) {
+        const wl = await NASS_DB.pullWishlist();     // merge saved wishlist for signed-in users
+        if (Array.isArray(wl)) { wishlist = Array.from(new Set([...wishlist, ...wl])); saveWish(); }
+        const admin = await NASS_DB.isAdmin();
+        updateAccountUI(true, admin);
+      } else {
+        updateAccountUI(false, false);
+      }
     } catch (_) {}
   }
 

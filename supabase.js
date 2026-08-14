@@ -9,8 +9,8 @@
    and account/checkout/admin features show a "connect Supabase" notice.
    ============================================================================= */
 
-const SUPABASE_URL      = "https://nfdjqwnzbxajyjpohdro.supabase.co";        // e.g. https://abcdxyz.supabase.co
-const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5mZGpxd256YnhhanlqcG9oZHJvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODY2NTcwNDMsImV4cCI6MjEwMjIzMzA0M30.O89sGPk9Mvd0PmbqySmQZvlWqph2vEHKKcpOe9upopg";   // the long public anon key
+const SUPABASE_URL      = "YOUR_SUPABASE_URL";        // e.g. https://abcdxyz.supabase.co
+const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";   // the long public anon key
 
 const NASS_DB = (function () {
   const configured =
@@ -146,6 +146,26 @@ const NASS_DB = (function () {
       if (!sb) return;
       const u = await this.getUser(); if (!u) return;
       await sb.from("wishlists").delete().eq("product_slug", slug);
+    },
+
+    /* ---- Site settings (editable hero, etc.) ---- */
+    async getSetting(key) {
+      if (!sb) return null;
+      const { data } = await sb.from("site_settings").select("value").eq("key", key).single();
+      return data ? data.value : null;
+    },
+    async setSetting(key, value) {
+      if (!sb) throw new Error("Supabase not configured");
+      return sb.from("site_settings").upsert({ key, value, updated_at: new Date().toISOString() });
+    },
+    async uploadSiteImage(file) {
+      if (!sb) throw new Error("Supabase not configured");
+      const ext = (file.name.split(".").pop() || "jpg").toLowerCase();
+      const path = `hero/${Date.now()}.${ext}`;
+      const { error } = await sb.storage.from("site-images").upload(path, file, { upsert: true, cacheControl: "3600" });
+      if (error) throw error;
+      const { data } = sb.storage.from("site-images").getPublicUrl(path);
+      return data.publicUrl;
     },
 
     /* ---- Admin ---- */
