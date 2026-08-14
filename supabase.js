@@ -9,8 +9,8 @@
    and account/checkout/admin features show a "connect Supabase" notice.
    ============================================================================= */
 
-const SUPABASE_URL      = "YOUR_SUPABASE_URL";        // e.g. https://abcdxyz.supabase.co
-const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";   // the long public anon key
+const SUPABASE_URL      = "https://nfdjqwnzbxajyjpohdro.supabase.co";        // e.g. https://abcdxyz.supabase.co
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5mZGpxd256YnhhanlqcG9oZHJvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODY2NTcwNDMsImV4cCI6MjEwMjIzMzA0M30.O89sGPk9Mvd0PmbqySmQZvlWqph2vEHKKcpOe9upopg";   // the long public anon key
 
 const NASS_DB = (function () {
   const configured =
