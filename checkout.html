@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout · NASS Kitchen Equipment</title>
+  <meta name="description" content="Complete your equipment order." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="site-header">
+    <div class="wrap header-bar">
+      <a class="brand" href="index.html" aria-label="NASS Kitchen Equipment home">
+        <span class="brand__mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="6" width="16" height="15" rx="1"/><path d="M8 11h8M8 15h8"/><path d="M7 3v2M11 3v2"/></svg>
+        </span>
+        <span class="brand__name">NASS<small>Kitchen Equipment</small></span>
+      </a>
+      <nav class="main-nav" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="shop.html?cat=bakery">Bakery</a>
+        <a href="shop.html?cat=kitchen">Kitchen</a>
+        <a href="compare.html">Compare</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <a class="icon-btn" href="shop.html" aria-label="Search equipment">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        </a>
+        <a class="icon-btn" href="account.html" aria-label="Wishlist">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/></svg>
+          <span class="icon-btn__count" data-wish-count>0</span>
+        </a>
+        <button class="icon-btn" data-open-cart aria-label="Open cart">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>
+          <span class="icon-btn__count" data-cart-count>0</span>
+        </button>
+        <button class="icon-btn burger" aria-label="Menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-head">
+    <div class="wrap">
+      <div class="crumbs"><a href="index.html">Home</a> / <span>Checkout</span></div>
+      <h1 class="h-lg">Checkout</h1>
+      
+    </div>
+  </section>
+  <main class="section"><div class="wrap" id="checkout-root"></div></main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <span class="brand__mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="6" width="16" height="15" rx="1"/><path d="M8 11h8M8 15h8"/><path d="M7 3v2M11 3v2"/></svg></span>
+            <span class="brand__name">NASS<small>Kitchen Equipment</small></span>
+          </a>
+          <p>Bakery and commercial kitchen equipment for Nigerian food businesses ready to grow.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <a href="shop.html?cat=bakery">Bakery Equipment</a>
+          <a href="shop.html?cat=kitchen">Kitchen Equipment</a>
+          <a href="shop.html?cat=stainless">Stainless Steel</a>
+          <a href="shop.html?cat=refrigeration">Refrigeration</a>
+          <a href="shop.html">All Equipment</a>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <a href="quote.html">Request a Quote</a>
+          <a href="compare.html">Compare Equipment</a>
+          <a href="contact.html">Contact Us</a>
+          <a href="account.html">My Account</a>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a href="about.html">About</a>
+          <a href="#" data-ig>Instagram</a>
+          <a href="contact.html">Get in touch</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> NASS Kitchen Equipment</span>
+        <span class="footer-note">Prototype build · placeholder catalog &amp; prices</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
+  <script src="app.js"></script>
+  <script>
+    function __common(){
+      document.getElementById("year").textContent = new Date().getFullYear();
+      document.querySelectorAll("[data-ig]").forEach(a => a.href = `https://instagram.com/${BUSINESS.instagram}`);
+      document.querySelectorAll("[data-wa]").forEach(a => a.href = `https://wa.me/${BUSINESS.whatsapp}`);
+    }
+    async function pageInit(){
+      __common();
+      const root = document.getElementById("checkout-root");
+      const priced = cart.filter(l => { const p = productBySlug(l.slug); return p && p.price != null; });
+      if (!priced.length){
+        root.innerHTML = `<div class="soon-panel"><span class="soon-panel__badge">Cart</span><h2>Nothing to check out</h2><p>Add priced equipment to your cart, or request a quote for quote-only items.</p><div class="hero__cta"><a class="btn btn--ember" href="shop.html">Shop Equipment</a><a class="btn btn--ghost" href="quote.html">Request a Quote</a></div></div>`;
+        return;
+      }
+      const states = ["Abia","Adamawa","Akwa Ibom","Anambra","Bauchi","Bayelsa","Benue","Borno","Cross River","Delta","Ebonyi","Edo","Ekiti","Enugu","FCT - Abuja","Gombe","Imo","Jigawa","Kaduna","Kano","Katsina","Kebbi","Kogi","Kwara","Lagos","Nasarawa","Niger","Ogun","Ondo","Osun","Oyo","Plateau","Rivers","Sokoto","Taraba","Yobe","Zamfara"];
+      const summary = priced.map(l => { const p = productBySlug(l.slug); return `<div class="sum-line"><span>${l.qty}× ${p.name}</span><span>${money(p.price*l.qty)}</span></div>`; }).join("");
+      const subtotal = priced.reduce((s,l)=>{ const p=productBySlug(l.slug); return s + p.price*l.qty; },0);
+
+      let prefill = { name:"", phone:"", email:"" };
+      if (window.NASS_DB && NASS_DB.enabled){ const pr = await NASS_DB.getProfile(); const u = await NASS_DB.getUser();
+        if (pr){ prefill.name = pr.full_name||""; prefill.phone = pr.phone||""; } if (u) prefill.email = u.email||""; }
+
+      root.innerHTML = `
+      <div class="checkout-grid">
+        <form id="co-form" class="quote-form checkout-form" novalidate>
+          <h3 class="h-md">Delivery details</h3>
+          <div class="field"><label for="co-name">Full name <span class="req">*</span></label><input id="co-name" type="text" value="${prefill.name}" required /></div>
+          <div class="field-row">
+            <div class="field"><label for="co-phone">Phone <span class="req">*</span></label><input id="co-phone" type="tel" value="${prefill.phone}" required /></div>
+            <div class="field"><label for="co-email">Email</label><input id="co-email" type="email" value="${prefill.email}" /></div>
+          </div>
+          <div class="field"><label for="co-addr">Delivery address</label><input id="co-addr" type="text" placeholder="Street, area" /></div>
+          <div class="field-row">
+            <div class="field"><label for="co-state">State</label><select id="co-state"><option value="">Select…</option>${states.map(s=>`<option>${s}</option>`).join("")}</select></div>
+            <div class="field"><label for="co-pay">Payment method</label><select id="co-pay"><option>Bank transfer</option><option>Pay on delivery</option><option>Card (arrange with us)</option></select></div>
+          </div>
+          <div class="field"><label for="co-note">Order note</label><textarea id="co-note" rows="3" placeholder="Anything we should know?"></textarea></div>
+          <button type="submit" class="btn btn--ember btn--block">Place order</button>
+          <p class="quote-fine">This records your order as <b>pending</b> and shares a reference so we can confirm stock and arrange payment. Online card capture (Paystack/Flutterwave) is added with your payment keys and a server webhook — this prototype does not charge cards.</p>
+          <p class="form-msg" id="co-msg"></p>
+        </form>
+        <aside class="cart-aside checkout-aside">
+          <h3>Order summary</h3>
+          ${summary}
+          <div class="cart-aside__row cart-aside__row--total"><span>Subtotal</span><span>${money(subtotal)}</span></div>
+          <div class="cart-aside__row cart-aside__row--muted"><span>Delivery</span><span>Confirmed after order</span></div>
+          <p class="cart-aside__fine">Prices are placeholders pending the live catalog.</p>
+        </aside>
+      </div>`;
+
+      document.getElementById("co-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const msg = document.getElementById("co-msg");
+        const name = document.getElementById("co-name").value.trim();
+        const phone = document.getElementById("co-phone").value.trim();
+        if (!name || !phone){ msg.className="form-msg is-error"; msg.textContent="Name and phone are required."; return; }
+        const customer = { name, phone, email: document.getElementById("co-email").value.trim(),
+          address: document.getElementById("co-addr").value.trim(), state: document.getElementById("co-state").value,
+          note: document.getElementById("co-note").value.trim(), payment_method: document.getElementById("co-pay").value };
+        const items = priced.map(l => ({ slug: l.slug, qty: l.qty }));
+
+        if (window.NASS_DB && NASS_DB.enabled){
+          try {
+            const res = await NASS_DB.placeOrder(items, customer);
+            cart = cart.filter(l => { const p = productBySlug(l.slug); return p && p.price == null; }); // keep quote-only items
+            saveCart();
+            const waText = encodeURIComponent(`Hello ${BUSINESS.name}, I placed order ${res.order_ref} (${money(Number(res.subtotal))}). Please confirm and share payment details.`);
+            root.innerHTML = `<div class="soon-panel"><span class="soon-panel__badge">Order received</span><h2>Thank you, ${name.split(" ")[0]}!</h2><p>Your order reference is <b>${res.order_ref}</b>. We'll confirm availability and arrange payment. You can also reach us directly to speed things up.</p><div class="hero__cta"><a class="btn btn--ember" target="_blank" rel="noopener" href="https://wa.me/${BUSINESS.whatsapp}?text=${waText}">Confirm on WhatsApp</a><a class="btn btn--ghost" href="shop.html">Continue shopping</a></div></div>`;
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          } catch (err){ msg.className="form-msg is-error"; msg.textContent = err.message || "Could not place order."; }
+        } else {
+          const lines = priced.map(l => { const p = productBySlug(l.slug); return `${l.qty}× ${p.name} — ${money(p.price*l.qty)}`; }).join("%0A");
+          const waText = `*Order — ${BUSINESS.name}*%0AName: ${name}%0APhone: ${phone}%0A%0A${lines}%0A%0ASubtotal: ${money(subtotal)}`;
+          window.open(`https://wa.me/${BUSINESS.whatsapp}?text=${waText}`, "_blank");
+          msg.className="form-msg is-ok"; msg.textContent = "Backend not connected — opening WhatsApp to place your order instead.";
+        }
+      });
+    }
+  </script>
+</body>
+</html>

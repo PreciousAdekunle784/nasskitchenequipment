@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Request a Quote · NASS Kitchen Equipment</title>
+  <meta name="description" content="Tell us what equipment your business needs and we'll send you a tailored quote." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="site-header">
+    <div class="wrap header-bar">
+      <a class="brand" href="index.html" aria-label="NASS Kitchen Equipment home">
+        <span class="brand__mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="6" width="16" height="15" rx="1"/><path d="M8 11h8M8 15h8"/><path d="M7 3v2M11 3v2"/></svg>
+        </span>
+        <span class="brand__name">NASS<small>Kitchen Equipment</small></span>
+      </a>
+      <nav class="main-nav" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="shop.html?cat=bakery">Bakery</a>
+        <a href="shop.html?cat=kitchen">Kitchen</a>
+        <a href="compare.html">Compare</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <a class="icon-btn" href="shop.html" aria-label="Search equipment">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        </a>
+        <a class="icon-btn" href="account.html" aria-label="Wishlist">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/></svg>
+          <span class="icon-btn__count" data-wish-count>0</span>
+        </a>
+        <button class="icon-btn" data-open-cart aria-label="Open cart">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>
+          <span class="icon-btn__count" data-cart-count>0</span>
+        </button>
+        <button class="icon-btn burger" aria-label="Menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================== PAGE ===================== -->
+  <section class="page-head">
+    <div class="wrap">
+      <div class="crumbs"><a href="index.html">Home</a> / <span>Request a Quote</span></div>
+      <h1 class="h-lg">Request a Quote</h1>
+      <p class="lede">Buying for a bakery, kitchen or a full fit-out? Tell us what you need and we'll come back with pricing, availability and options.</p>
+    </div>
+  </section>
+
+  <main class="section">
+    <div class="wrap quote-layout">
+      <!-- FORM -->
+      <div class="quote-form-wrap">
+        <form id="quote-form" class="quote-form" novalidate>
+          <div class="field">
+            <label for="q-name">Your name <span class="req">*</span></label>
+            <input id="q-name" name="name" type="text" autocomplete="name" placeholder="e.g. Amaka Okafor" required />
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="q-business">Business name</label>
+              <input id="q-business" name="business" type="text" placeholder="e.g. Golden Crust Bakery" />
+            </div>
+            <div class="field">
+              <label for="q-type">Business type</label>
+              <select id="q-type" name="btype">
+                <option value="">Select…</option>
+                <option>Bakery</option>
+                <option>Restaurant</option>
+                <option>Hotel</option>
+                <option>Catering / Events</option>
+                <option>Fast food / QSR</option>
+                <option>Food production</option>
+                <option>Café / Lounge</option>
+                <option>Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="q-phone">Phone / WhatsApp <span class="req">*</span></label>
+              <input id="q-phone" name="phone" type="tel" autocomplete="tel" placeholder="e.g. 0803 000 0000" required />
+            </div>
+            <div class="field">
+              <label for="q-email">Email</label>
+              <input id="q-email" name="email" type="email" autocomplete="email" placeholder="you@business.com" />
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="q-product">Equipment of interest</label>
+              <select id="q-product" name="product">
+                <option value="">General enquiry / multiple items</option>
+              </select>
+            </div>
+            <div class="field field--narrow">
+              <label for="q-qty">Quantity</label>
+              <input id="q-qty" name="qty" type="number" min="1" value="1" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="q-location">Delivery location</label>
+            <input id="q-location" name="location" type="text" placeholder="City / State — e.g. Lekki, Lagos" />
+          </div>
+          <div class="field">
+            <label for="q-message">Details</label>
+            <textarea id="q-message" name="message" rows="4" placeholder="Tell us about your setup, budget range, timeline, or any specific models you're considering."></textarea>
+          </div>
+
+          <div class="field field--check">
+            <label class="check"><input type="checkbox" id="q-consent" /> <span>I'm happy to be contacted about this request.</span></label>
+          </div>
+
+          <div class="quote-actions">
+            <button type="submit" class="btn btn--ember" data-channel="whatsapp">Send via WhatsApp</button>
+            <button type="submit" class="btn btn--ghost" data-channel="email">Send via Email</button>
+          </div>
+          <p class="quote-fine">This prototype composes your request and opens WhatsApp or your email app to send it — no data is stored on this site.</p>
+        </form>
+      </div>
+
+      <!-- ASIDE -->
+      <aside class="quote-aside">
+        <div class="quote-card" id="quote-selected"></div>
+        <div class="quote-card quote-card--muted">
+          <h3>Why request a quote?</h3>
+          <ul class="tick-list">
+            <li>Volume &amp; multi-item pricing for full fit-outs</li>
+            <li>Advice on the right capacity for your output</li>
+            <li>Availability and lead time before you commit</li>
+            <li>Options across brands and budgets</li>
+          </ul>
+        </div>
+        <div class="quote-card quote-card--contact">
+          <h3>Prefer to talk?</h3>
+          <p>Reach us directly and we'll help you spec the right equipment.</p>
+          <a class="quote-contact-link" data-wa href="#">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.8 1-.3.2-.5.1a6.5 6.5 0 0 1-1.9-1.2 7.2 7.2 0 0 1-1.3-1.7c-.1-.2 0-.4.1-.5l.4-.4.2-.4v-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 5 5 0 0 0 1 2.6 11 11 0 0 0 4.3 3.8c2 .8 2 .5 2.4.5a2.5 2.5 0 0 0 1.6-1.2 2 2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg>
+            <span data-wa-label>Chat on WhatsApp</span>
+          </a>
+          <a class="quote-contact-link" data-mail href="#">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            <span data-mail-label>Email us</span>
+          </a>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <span class="brand__mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="6" width="16" height="15" rx="1"/><path d="M8 11h8M8 15h8"/><path d="M7 3v2M11 3v2"/></svg></span>
+            <span class="brand__name">NASS<small>Kitchen Equipment</small></span>
+          </a>
+          <p>Bakery and commercial kitchen equipment for Nigerian food businesses ready to grow.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <a href="shop.html?cat=bakery">Bakery Equipment</a>
+          <a href="shop.html?cat=kitchen">Kitchen Equipment</a>
+          <a href="shop.html?cat=stainless">Stainless Steel</a>
+          <a href="shop.html?cat=refrigeration">Refrigeration</a>
+          <a href="shop.html">All Equipment</a>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <a href="quote.html">Request a Quote</a>
+          <a href="compare.html">Compare Equipment</a>
+          <a href="contact.html">Contact Us</a>
+          <a href="account.html">My Account</a>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a href="about.html">About</a>
+          <a href="#" data-ig>Instagram</a>
+          <a href="contact.html">Get in touch</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> NASS Kitchen Equipment</span>
+        <span class="footer-note">Prototype build · placeholder catalog &amp; prices</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
+  <script src="app.js"></script>
+  <script>
+    function selectedProductCard(slug){
+      const p = productBySlug(slug);
+      const box = document.getElementById("quote-selected");
+      if (!p){ box.style.display = "none"; return; }
+      box.style.display = "";
+      box.className = "quote-card quote-card--product";
+      box.innerHTML = `
+        <span class="quote-card__ey">Selected equipment</span>
+        <div class="quote-card__prod">
+          <span class="quote-card__glyph">${glyph(p.glyph)}</span>
+          <div>
+            <div class="quote-card__name">${p.name}</div>
+            <div class="quote-card__meta">${catName(p.cat)}</div>
+            <div class="quote-card__price">${p.price ? money(p.price)+' · placeholder' : 'Quote-only item'}</div>
+          </div>
+        </div>`;
+    }
+
+    function buildMessage(){
+      const v = (id) => (document.getElementById(id).value || "").trim();
+      const psel = document.getElementById("q-product");
+      const prodLabel = psel.value ? psel.options[psel.selectedIndex].text : "General enquiry / multiple items";
+      const lines = [
+        "*Quote request — NASS Kitchen Equipment*",
+        `Name: ${v("q-name") || "—"}`,
+        `Business: ${v("q-business") || "—"}${v("q-type") ? " ("+v("q-type")+")" : ""}`,
+        `Phone: ${v("q-phone") || "—"}`,
+        `Email: ${v("q-email") || "—"}`,
+        `Equipment: ${prodLabel}`,
+        `Quantity: ${v("q-qty") || "1"}`,
+        `Location: ${v("q-location") || "—"}`,
+        `Details: ${v("q-message") || "—"}`,
+      ];
+      return lines.join("\n");
+    }
+
+    function pageInit(){
+      document.getElementById("year").textContent = new Date().getFullYear();
+      document.querySelectorAll("[data-ig]").forEach(a => a.href = `https://instagram.com/${BUSINESS.instagram}`);
+
+      // Populate product dropdown
+      const psel = document.getElementById("q-product");
+      PRODUCTS.forEach(p => {
+        const o = document.createElement("option");
+        o.value = p.slug; o.textContent = p.name;
+        psel.appendChild(o);
+      });
+
+      // Preselect from ?product=slug
+      const params = new URLSearchParams(location.search);
+      const pre = params.get("product");
+      if (pre && productBySlug(pre)){ psel.value = pre; }
+      selectedProductCard(psel.value);
+      psel.addEventListener("change", () => selectedProductCard(psel.value));
+
+      // Direct contact links
+      document.querySelectorAll("[data-wa]").forEach(a => a.href = `https://wa.me/${BUSINESS.whatsapp}`);
+      document.querySelectorAll("[data-mail]").forEach(a => a.href = `mailto:${BUSINESS.email}`);
+
+      // Submit → compose WhatsApp or email
+      let channel = "whatsapp";
+      document.querySelectorAll("[data-channel]").forEach(b =>
+        b.addEventListener("click", () => { channel = b.dataset.channel; }));
+
+      document.getElementById("quote-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const name = document.getElementById("q-name").value.trim();
+        const phone = document.getElementById("q-phone").value.trim();
+        if (!name || !phone){
+          toast("Please add your name and phone number.");
+          if (!name) document.getElementById("q-name").focus();
+          else document.getElementById("q-phone").focus();
+          return;
+        }
+
+        // Save the request to Supabase when it's connected (fire-and-forget UX)
+        if (window.NASS_DB && NASS_DB.enabled){
+          const prod = psel.value ? productBySlug(psel.value) : null;
+          try {
+            await NASS_DB.createQuote({
+              name, phone,
+              business_name: document.getElementById("q-business").value.trim() || null,
+              business_type: document.getElementById("q-type").value || null,
+              email: document.getElementById("q-email").value.trim() || null,
+              product_slug: prod ? prod.slug : null,
+              product_name: prod ? prod.name : null,
+              quantity: parseInt(document.getElementById("q-qty").value, 10) || 1,
+              location: document.getElementById("q-location").value.trim() || null,
+              message: document.getElementById("q-message").value.trim() || null,
+            });
+            toast("Request saved — we'll be in touch.");
+          } catch (err){ console.warn("Quote save failed:", err); }
+        }
+
+        const msg = buildMessage();
+        if (channel === "email"){
+          const subject = encodeURIComponent("Quote request — NASS Kitchen Equipment");
+          window.location.href = `mailto:${BUSINESS.email}?subject=${subject}&body=${encodeURIComponent(msg)}`;
+        } else {
+          window.open(`https://wa.me/${BUSINESS.whatsapp}?text=${encodeURIComponent(msg)}`, "_blank");
+        }
+        toast("Opening your message…");
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account · NASS Kitchen Equipment</title>
+  <meta name="description" content="Create your NASS account." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="site-header">
+    <div class="wrap header-bar">
+      <a class="brand" href="index.html" aria-label="NASS Kitchen Equipment home">
+        <span class="brand__mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="6" width="16" height="15" rx="1"/><path d="M8 11h8M8 15h8"/><path d="M7 3v2M11 3v2"/></svg>
+        </span>
+        <span class="brand__name">NASS<small>Kitchen Equipment</small></span>
+      </a>
+      <nav class="main-nav" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="shop.html?cat=bakery">Bakery</a>
+        <a href="shop.html?cat=kitchen">Kitchen</a>
+        <a href="compare.html">Compare</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <a class="icon-btn" href="shop.html" aria-label="Search equipment">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        </a>
+        <a class="icon-btn" href="account.html" aria-label="Wishlist">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/></svg>
+          <span class="icon-btn__count" data-wish-count>0</span>
+        </a>
+        <button class="icon-btn" data-open-cart aria-label="Open cart">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>
+          <span class="icon-btn__count" data-cart-count>0</span>
+        </button>
+        <button class="icon-btn burger" aria-label="Menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-head">
+    <div class="wrap">
+      <div class="crumbs"><a href="index.html">Home</a> / <span>Register</span></div>
+      <h1 class="h-lg">Create your account</h1>
+      
+    </div>
+  </section>
+  <main class="section"><div class="wrap auth-wrap">
+    <form id="reg-form" class="auth-card" novalidate>
+      <div class="notice notice--warn" data-needs-config style="display:none">
+        <b>Backend not connected yet.</b> Add your Supabase URL and anon key in <code>supabase.js</code>, then run <code>supabase-schema.sql</code> in your project. Until then this page can't sign in or save data.
+      </div>
+      <div class="field"><label for="r-name">Full name</label><input id="r-name" type="text" autocomplete="name" placeholder="Your name" required /></div>
+      <div class="field"><label for="r-biz">Business name</label><input id="r-biz" type="text" placeholder="e.g. Golden Crust Bakery" /></div>
+      <div class="field"><label for="r-phone">Phone</label><input id="r-phone" type="tel" autocomplete="tel" placeholder="0803 000 0000" /></div>
+      <div class="field"><label for="r-email">Email</label><input id="r-email" type="email" autocomplete="email" placeholder="you@business.com" required /></div>
+      <div class="field"><label for="r-pass">Password</label><input id="r-pass" type="password" autocomplete="new-password" placeholder="At least 6 characters" required /></div>
+      <button type="submit" class="btn btn--ember btn--block">Create account</button>
+      <p class="auth-alt">Already have an account? <a href="login.html">Log in</a></p>
+      <p class="form-msg" id="r-msg"></p>
+    </form>
+  </div></main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <span class="brand__mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="6" width="16" height="15" rx="1"/><path d="M8 11h8M8 15h8"/><path d="M7 3v2M11 3v2"/></svg></span>
+            <span class="brand__name">NASS<small>Kitchen Equipment</small></span>
+          </a>
+          <p>Bakery and commercial kitchen equipment for Nigerian food businesses ready to grow.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <a href="shop.html?cat=bakery">Bakery Equipment</a>
+          <a href="shop.html?cat=kitchen">Kitchen Equipment</a>
+          <a href="shop.html?cat=stainless">Stainless Steel</a>
+          <a href="shop.html?cat=refrigeration">Refrigeration</a>
+          <a href="shop.html">All Equipment</a>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <a href="quote.html">Request a Quote</a>
+          <a href="compare.html">Compare Equipment</a>
+          <a href="contact.html">Contact Us</a>
+          <a href="account.html">My Account</a>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a href="about.html">About</a>
+          <a href="#" data-ig>Instagram</a>
+          <a href="contact.html">Get in touch</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> NASS Kitchen Equipment</span>
+        <span class="footer-note">Prototype build · placeholder catalog &amp; prices</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
+  <script src="app.js"></script>
+  <script>
+    function __common(){
+      document.getElementById("year").textContent = new Date().getFullYear();
+      document.querySelectorAll("[data-ig]").forEach(a => a.href = `https://instagram.com/${BUSINESS.instagram}`);
+      document.querySelectorAll("[data-wa]").forEach(a => a.href = `https://wa.me/${BUSINESS.whatsapp}`);
+    }
+    function pageInit(){
+      __common();
+      const cfg = !(window.NASS_DB && NASS_DB.enabled);
+      if (cfg) document.querySelector("[data-needs-config]").style.display = "";
+      const msg = document.getElementById("r-msg");
+      document.getElementById("reg-form").addEventListener("submit", async (e) => {
+        e.preventDefault(); msg.textContent = "";
+        if (cfg){ msg.className = "form-msg is-error"; msg.textContent = "Connect Supabase first (see supabase.js)."; return; }
+        const pass = document.getElementById("r-pass").value;
+        if (pass.length < 6){ msg.className = "form-msg is-error"; msg.textContent = "Password must be at least 6 characters."; return; }
+        try {
+          const { data, error } = await NASS_DB.signUp({
+            email: document.getElementById("r-email").value.trim(), password: pass,
+            full_name: document.getElementById("r-name").value.trim(),
+            phone: document.getElementById("r-phone").value.trim(),
+            business_name: document.getElementById("r-biz").value.trim(),
+          });
+          if (error) throw error;
+          if (data.session){ window.location.href = "account.html"; }
+          else { msg.className = "form-msg is-ok"; msg.textContent = "Account created. Check your email to confirm, then log in."; }
+        } catch (err){ msg.className = "form-msg is-error"; msg.textContent = err.message || "Could not create account."; }
+      });
+    }
+  </script>
+</body>
+</html>

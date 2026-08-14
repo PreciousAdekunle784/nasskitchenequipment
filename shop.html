@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shop All Equipment — NASS Kitchen Equipment</title>
+  <meta name="description" content="Browse commercial kitchen and bakery equipment — ovens, mixers, fryers, refrigeration, stainless steel and more. Filter by category, type, price and availability." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap header-bar">
+      <a class="brand" href="index.html" aria-label="NASS Kitchen Equipment home">
+        <span class="brand__mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="6" width="16" height="15" rx="1"/><path d="M8 11h8M8 15h8"/><path d="M7 3v2M11 3v2"/></svg></span>
+        <span class="brand__name">NASS<small>Kitchen Equipment</small></span>
+      </a>
+      <nav class="main-nav" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="shop.html" aria-current="page">Shop</a>
+        <a href="shop.html?cat=bakery">Bakery</a>
+        <a href="shop.html?cat=kitchen">Kitchen</a>
+        <a href="compare.html">Compare</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <a class="icon-btn" href="account.html" aria-label="Wishlist">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/></svg>
+          <span class="icon-btn__count" data-wish-count>0</span>
+        </a>
+        <button class="icon-btn" data-open-cart aria-label="Open cart">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>
+          <span class="icon-btn__count" data-cart-count>0</span>
+        </button>
+        <button class="icon-btn burger" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Page head -->
+  <section class="page-head">
+    <div class="wrap">
+      <div class="crumbs"><a href="index.html">Home</a> / <span id="crumb-cat">All Equipment</span></div>
+      <h1 class="h-lg" id="page-title">All Equipment</h1>
+      <p class="lede" id="page-sub">Commercial kitchen and bakery equipment, built for business use.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:clamp(28px,4vw,44px)">
+    <div class="wrap shop-layout">
+      <!-- FILTERS -->
+      <aside class="filters" id="filters" aria-label="Filters">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <h2 class="h-sm">Filters</h2>
+          <button class="link-arrow" style="border:none;padding:0" id="clear-filters">Clear all</button>
+        </div>
+        <div class="filter-group">
+          <h3>Category</h3>
+          <div id="f-cat"></div>
+        </div>
+        <div class="filter-group">
+          <h3>Equipment type</h3>
+          <div id="f-type"></div>
+        </div>
+        <div class="filter-group">
+          <h3>Availability</h3>
+          <label class="filter-opt"><input type="checkbox" value="in" data-f="avail"> In stock</label>
+          <label class="filter-opt"><input type="checkbox" value="low" data-f="avail"> Low stock</label>
+          <label class="filter-opt"><input type="checkbox" value="out" data-f="avail"> Out of stock</label>
+        </div>
+        <div class="filter-group">
+          <h3>Price (₦)</h3>
+          <div class="price-range">
+            <input type="number" id="price-min" placeholder="Min" min="0" inputmode="numeric" />
+            <span>—</span>
+            <input type="number" id="price-max" placeholder="Max" min="0" inputmode="numeric" />
+          </div>
+        </div>
+        <button class="btn btn--block" id="apply-mobile" style="margin-top:22px;display:none">Show results</button>
+      </aside>
+
+      <!-- RESULTS -->
+      <div>
+        <div class="shop-toolbar">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="search" id="search" placeholder="Search ovens, mixers, fryers, SKU…" aria-label="Search equipment" />
+          </div>
+          <div class="toolbar-right">
+            <button class="btn btn--ghost btn--sm filter-toggle" id="filter-toggle">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M7 12h10M10 18h4"/></svg> Filters
+            </button>
+            <span class="result-count" id="result-count"></span>
+            <select class="sort-select" id="sort" aria-label="Sort">
+              <option value="new">Newest</option>
+              <option value="popular">Popular</option>
+              <option value="low">Price: Low to High</option>
+              <option value="high">Price: High to Low</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="chips-active" id="chips"></div>
+        <div class="prod-grid" id="grid"></div>
+        <div class="empty-state" id="empty" style="display:none">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M8 11h6"/></svg>
+          <h3>No equipment matches those filters</h3>
+          <p>Try widening your price range or clearing a filter.</p>
+          <button class="btn btn--sm" id="empty-clear" style="margin-top:18px">Clear filters</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-bottom" style="margin-top:0;border:none;padding-top:0">
+        <span>© <span id="year"></span> NASS Kitchen Equipment</span>
+        <span class="footer-note">Prototype build · placeholder catalog &amp; prices</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
+  <script src="app.js"></script>
+  <script>
+    const state = { cats:new Set(), types:new Set(), avail:new Set(), min:null, max:null, q:"", sort:"new" };
+
+    function pageInit(){
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      // preselect category from URL
+      const params = new URLSearchParams(location.search);
+      const cat = params.get("cat");
+
+      // Build category filter
+      document.getElementById("f-cat").innerHTML = CATEGORIES.map(c => `
+        <label class="filter-opt"><input type="checkbox" value="${c.key}" data-f="cat">
+          ${c.name}<span class="count">${PRODUCTS.filter(p=>p.cat===c.key).length}</span></label>`).join("");
+
+      // Build type filter
+      const types = [...new Set(PRODUCTS.map(p => p.type))].sort();
+      document.getElementById("f-type").innerHTML = types.map(t => `
+        <label class="filter-opt"><input type="checkbox" value="${t}" data-f="type">
+          ${t}<span class="count">${PRODUCTS.filter(p=>p.type===t).length}</span></label>`).join("");
+
+      if (cat){
+        state.cats.add(cat);
+        const box = document.querySelector(`input[data-f="cat"][value="${cat}"]`);
+        if (box) box.checked = true;
+        const c = CATEGORIES.find(c=>c.key===cat);
+        if (c){
+          document.getElementById("page-title").textContent = c.name;
+          document.getElementById("crumb-cat").textContent = c.name;
+        }
+      }
+
+      // Wire inputs
+      document.querySelectorAll('input[data-f]').forEach(inp => inp.addEventListener("change", () => {
+        const set = state[inp.dataset.f === "cat" ? "cats" : inp.dataset.f === "type" ? "types" : "avail"];
+        inp.checked ? set.add(inp.value) : set.delete(inp.value);
+        apply();
+      }));
+      document.getElementById("price-min").addEventListener("input", e => { state.min = e.target.value ? +e.target.value : null; apply(); });
+      document.getElementById("price-max").addEventListener("input", e => { state.max = e.target.value ? +e.target.value : null; apply(); });
+      document.getElementById("search").addEventListener("input", e => { state.q = e.target.value.toLowerCase().trim(); apply(); });
+      document.getElementById("sort").addEventListener("change", e => { state.sort = e.target.value; apply(); });
+      document.getElementById("clear-filters").addEventListener("click", clearAll);
+      document.getElementById("empty-clear").addEventListener("click", clearAll);
+
+      // Mobile filter drawer
+      const filters = document.getElementById("filters");
+      document.getElementById("filter-toggle").addEventListener("click", () => filters.classList.add("is-open"));
+      document.getElementById("apply-mobile").style.display = "block";
+      document.getElementById("apply-mobile").addEventListener("click", () => filters.classList.remove("is-open"));
+
+      apply();
+    }
+
+    function clearAll(){
+      state.cats.clear(); state.types.clear(); state.avail.clear(); state.min=null; state.max=null; state.q="";
+      document.querySelectorAll('input[data-f]').forEach(i => i.checked = false);
+      document.getElementById("price-min").value = ""; document.getElementById("price-max").value = "";
+      document.getElementById("search").value = "";
+      apply();
+    }
+
+    function apply(){
+      let list = PRODUCTS.slice();
+      if (state.cats.size) list = list.filter(p => state.cats.has(p.cat));
+      if (state.types.size) list = list.filter(p => state.types.has(p.type));
+      if (state.avail.size) list = list.filter(p => state.avail.has(p.avail));
+      if (state.min != null) list = list.filter(p => p.price != null && p.price >= state.min);
+      if (state.max != null) list = list.filter(p => p.price != null && p.price <= state.max);
+      if (state.q) list = list.filter(p =>
+        (p.name + " " + p.type + " " + catName(p.cat) + " " + p.id).toLowerCase().includes(state.q));
+
+      // sort
+      const priceOrInf = p => p.price == null ? Infinity : p.price;
+      if (state.sort === "low") list.sort((a,b)=> priceOrInf(a)-priceOrInf(b));
+      else if (state.sort === "high") list.sort((a,b)=> (b.price??-1)-(a.price??-1));
+      else if (state.sort === "popular") list.sort((a,b)=> (b.featured?1:0)-(a.featured?1:0));
+      // "new" keeps catalog order
+
+      renderProducts(list, "#grid");
+      document.getElementById("result-count").textContent = `${list.length} item${list.length!==1?"s":""}`;
+      document.getElementById("empty").style.display = list.length ? "none" : "block";
+      document.getElementById("grid").style.display = list.length ? "grid" : "none";
+      renderChips();
+    }
+
+    function renderChips(){
+      const chips = [];
+      state.cats.forEach(c => chips.push(["cat", c, catName(c)]));
+      state.types.forEach(t => chips.push(["type", t, t]));
+      state.avail.forEach(a => chips.push(["avail", a, ({in:"In stock",low:"Low stock",out:"Out of stock"})[a]]));
+      if (state.min != null) chips.push(["min", null, `Min ₦${(+state.min).toLocaleString()}`]);
+      if (state.max != null) chips.push(["max", null, `Max ₦${(+state.max).toLocaleString()}`]);
+      const wrap = document.getElementById("chips");
+      wrap.innerHTML = chips.map(([type,val,label]) =>
+        `<button class="chip-active" data-chip="${type}" data-val="${val}">${label}
+          <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6 6 18M6 6l12 12"/></svg></button>`).join("");
+      wrap.querySelectorAll(".chip-active").forEach(btn => btn.addEventListener("click", () => {
+        const {chip,val} = btn.dataset;
+        if (chip==="cat"){ state.cats.delete(val); uncheck("cat",val); }
+        else if (chip==="type"){ state.types.delete(val); uncheck("type",val); }
+        else if (chip==="avail"){ state.avail.delete(val); uncheck("avail",val); }
+        else if (chip==="min"){ state.min=null; document.getElementById("price-min").value=""; }
+        else if (chip==="max"){ state.max=null; document.getElementById("price-max").value=""; }
+        apply();
+      }));
+    }
+    function uncheck(f,val){ const el = document.querySelector(`input[data-f="${f}"][value="${CSS.escape(val)}"]`); if(el) el.checked=false; }
+  </script>
+</body>
+</html>

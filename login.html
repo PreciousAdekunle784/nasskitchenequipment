@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Log In · NASS Kitchen Equipment</title>
+  <meta name="description" content="Sign in to your NASS account." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="site-header">
+    <div class="wrap header-bar">
+      <a class="brand" href="index.html" aria-label="NASS Kitchen Equipment home">
+        <span class="brand__mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="6" width="16" height="15" rx="1"/><path d="M8 11h8M8 15h8"/><path d="M7 3v2M11 3v2"/></svg>
+        </span>
+        <span class="brand__name">NASS<small>Kitchen Equipment</small></span>
+      </a>
+      <nav class="main-nav" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="shop.html?cat=bakery">Bakery</a>
+        <a href="shop.html?cat=kitchen">Kitchen</a>
+        <a href="compare.html">Compare</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <a class="icon-btn" href="shop.html" aria-label="Search equipment">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        </a>
+        <a class="icon-btn" href="account.html" aria-label="Wishlist">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/></svg>
+          <span class="icon-btn__count" data-wish-count>0</span>
+        </a>
+        <button class="icon-btn" data-open-cart aria-label="Open cart">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>
+          <span class="icon-btn__count" data-cart-count>0</span>
+        </button>
+        <button class="icon-btn burger" aria-label="Menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-head">
+    <div class="wrap">
+      <div class="crumbs"><a href="index.html">Home</a> / <span>Log In</span></div>
+      <h1 class="h-lg">Log in</h1>
+      
+    </div>
+  </section>
+  <main class="section"><div class="wrap auth-wrap">
+    <form id="login-form" class="auth-card" novalidate>
+      <div class="notice notice--warn" data-needs-config style="display:none">
+        <b>Backend not connected yet.</b> Add your Supabase URL and anon key in <code>supabase.js</code>, then run <code>supabase-schema.sql</code> in your project. Until then this page can't sign in or save data.
+      </div>
+      <div class="field"><label for="l-email">Email</label><input id="l-email" type="email" autocomplete="email" placeholder="you@business.com" required /></div>
+      <div class="field"><label for="l-pass">Password</label><input id="l-pass" type="password" autocomplete="current-password" placeholder="••••••••" required /></div>
+      <div class="auth-row"><a class="auth-link" href="forgot-password.html">Forgot password?</a></div>
+      <button type="submit" class="btn btn--ember btn--block">Log in</button>
+      <p class="auth-alt">New here? <a href="register.html">Create an account</a></p>
+      <p class="form-msg" id="l-msg"></p>
+    </form>
+  </div></main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <span class="brand__mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="6" width="16" height="15" rx="1"/><path d="M8 11h8M8 15h8"/><path d="M7 3v2M11 3v2"/></svg></span>
+            <span class="brand__name">NASS<small>Kitchen Equipment</small></span>
+          </a>
+          <p>Bakery and commercial kitchen equipment for Nigerian food businesses ready to grow.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <a href="shop.html?cat=bakery">Bakery Equipment</a>
+          <a href="shop.html?cat=kitchen">Kitchen Equipment</a>
+          <a href="shop.html?cat=stainless">Stainless Steel</a>
+          <a href="shop.html?cat=refrigeration">Refrigeration</a>
+          <a href="shop.html">All Equipment</a>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <a href="quote.html">Request a Quote</a>
+          <a href="compare.html">Compare Equipment</a>
+          <a href="contact.html">Contact Us</a>
+          <a href="account.html">My Account</a>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a href="about.html">About</a>
+          <a href="#" data-ig>Instagram</a>
+          <a href="contact.html">Get in touch</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> NASS Kitchen Equipment</span>
+        <span class="footer-note">Prototype build · placeholder catalog &amp; prices</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
+  <script src="app.js"></script>
+  <script>
+    function __common(){
+      document.getElementById("year").textContent = new Date().getFullYear();
+      document.querySelectorAll("[data-ig]").forEach(a => a.href = `https://instagram.com/${BUSINESS.instagram}`);
+      document.querySelectorAll("[data-wa]").forEach(a => a.href = `https://wa.me/${BUSINESS.whatsapp}`);
+    }
+    function pageInit(){
+      __common();
+      const cfg = !(window.NASS_DB && NASS_DB.enabled);
+      if (cfg) document.querySelector("[data-needs-config]").style.display = "";
+      const msg = document.getElementById("l-msg");
+      document.getElementById("login-form").addEventListener("submit", async (e) => {
+        e.preventDefault(); msg.textContent = "";
+        if (cfg){ msg.className = "form-msg is-error"; msg.textContent = "Connect Supabase first (see supabase.js)."; return; }
+        try {
+          const { error } = await NASS_DB.signIn({ email: document.getElementById("l-email").value.trim(), password: document.getElementById("l-pass").value });
+          if (error) throw error;
+          window.location.href = "account.html";
+        } catch (err){ msg.className = "form-msg is-error"; msg.textContent = err.message || "Could not sign in."; }
+      });
+    }
+  </script>
+</body>
+</html>
